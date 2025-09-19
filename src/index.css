@@ -1,0 +1,157 @@
+/* =======================================
+   1️⃣ Star3000 Fonts
+   ======================================= */
+@font-face {
+  font-family: "Star3000";
+  src: url("./assets/fonts/Star3000.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Star3000Small";
+  src: url("./assets/fonts/Star3000Small.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000Large";
+  src: url("./assets/fonts/Star3000Large.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000ExtraLarge";
+  src: url("./assets/fonts/Star3000ExtraLarge.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000Extended";
+  src: url("./assets/fonts/Star3000Extended.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000Outline";
+  src: url("./assets/fonts/Star3000Outline.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000SmallOutline";
+  src: url("./assets/fonts/Star3000SmallOutline.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Star3000LargeOutline";
+  src: url("./assets/fonts/Star3000LargeOutline.ttf") format("truetype");
+}
+
+/* =======================================
+   2️⃣ Tailwind Directives
+   ======================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =======================================
+   3️⃣ Scroll Animation for Vertical City List
+   ======================================= */
+@keyframes scroll-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+.scroll-vertical {
+  display: flex;
+  flex-direction: column;
+  animation: scroll-up 40s linear infinite;
+}
+
+
+/* =======================================
+   4️⃣ Outline Text Effect
+   ======================================= */
+.outline-text {
+  position: relative;
+  display: inline-block;
+}
+.outline-text::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Star3000Outline";
+  color: black;
+  z-index: -1;
+}
+
+/* =======================================
+   5️⃣ Basic Reset + Body Styles
+   ======================================= */
+:root {
+  font-family: "Star3000", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  color: #fff;
+  background-color: #0b1650;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 320px;
+  min-height: 100vh;
+  background: linear-gradient(
+    to top,
+    #e86d15 0%,    /* rustic orange at bottom */
+    #7c4611 30%,   /* softer orange mid-layer */
+    #1e2e8a 100%   /* rich deep blue at top */
+  );
+  color: white;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: "Star3000", system-ui, sans-serif;
+}
+
+p, span, div {
+  font-family: "Star3000Small", system-ui, sans-serif;
+}
+
+/* Links */
+a {
+  font-weight: 500;
+  color: #ffd700;
+  text-decoration: none;
+}
+a:hover {
+  color: #ffff99;
+}
+
+/* Buttons */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #ffd700;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Media Queries for light theme */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
